@@ -398,6 +398,7 @@ footer{background:#0f1b2d;color:#e8e2d0;margin-top:20px}
   .revgrid{grid-template-columns:1fr}
 }
 </style>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -613,7 +614,7 @@ footer{background:#0f1b2d;color:#e8e2d0;margin-top:20px}
   <footer>
     <div class="foot pad">
       <span class="c">Lloyd &amp; Paula Jones, trading as Fairwood Properties<br>Wales registration 87845418</span>
-      <ul><li><a href="#top">Home</a></li><li><a href="#apartment">The Apartment</a></li><li><a href="#explore">Explore Tenby</a></li><li><a href="#faq">FAQs</a></li><li><a href="#enquire">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+      <ul><li><a href="#top">Home</a></li><li><a href="#apartment">The Apartment</a></li><li><a href="#explore">Explore Tenby</a></li><li><a href="#faq">FAQs</a></li><li><a href="#enquire">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul>
       <span class="r"><a href="https://www.airbnb.co.uk/rooms/23518554" target="_blank" rel="noopener">Also on Airbnb<svg class="ico" style="width:12px;height:12px"><use href="#i-r"/></svg></a></span>
     </div>
   </footer>
@@ -770,7 +771,7 @@ var CONFIG = {
     if(CONFIG.formEndpoint){
       sb.disabled=true;sb.textContent="Sending...";$("out").classList.remove("show");
       fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:fn+" "+ln,email:email,phone:ph,guests:+$("guests").value,arrive:key(arrive),depart:key(depart),total:quote(arrive,depart).total,marketing:$("mkt").checked,heard:$("ref").value.trim(),notes:(($("notes").value.trim()?$("notes").value.trim()+"\n\n":"")+gd+(promoOk?(($("notes").value.trim()?"\n":"")+"Promo code: "+$("promo").value.trim().toUpperCase()+" ("+CONFIG.discount+"% applied)"):"")),consent:true,website:$("hp").value})})
-        .then(function(r){if(!r.ok)throw 0;h3.textContent="Request sent";$("msg").textContent="Thank you. We will reply to "+email+" the same day, with a payment link if the dates are free. Please note your dates are not secured until payment is received, and they may remain available to others until then.";$("copy").hidden=true;$("out").classList.add("show");sb.textContent="Request sent"})
+        .then(function(r){if(!r.ok)throw 0;if(window.ccTrack)ccTrack("generate_lead",{currency:"GBP",value:quote(arrive,depart).total});h3.textContent="Request sent";$("msg").textContent="Thank you. We will reply to "+email+" the same day, with a payment link if the dates are free. Please note your dates are not secured until payment is received, and they may remain available to others until then.";$("copy").hidden=true;$("out").classList.add("show");sb.textContent="Request sent"})
         .catch(function(){h3.innerHTML='Send this to <span id="contact"></span>';$("contact").textContent=CONFIG.contact;$("msg").textContent=L.join("\n");$("copy").hidden=false;$("copied").textContent="We could not send this automatically. Please copy it and email it to us.";$("out").classList.add("show");sb.disabled=false;sb.textContent="Send request"});
     }
   });
