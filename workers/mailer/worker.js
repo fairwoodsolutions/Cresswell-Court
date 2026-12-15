@@ -34,7 +34,7 @@ const isLive = async (env) => (await getSetting(env, "emails_live")) === "1";
 // ---------- templates ----------
 function layout(title, inner) {
   return '<!doctype html><html><body bgcolor="#F5EFE4" style="margin:0;background:#F5EFE4;font-family:Arial,Helvetica,sans-serif;color:#12303A">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F5EFE4" style="background:#F5EFE4"><tr><td align="center" style="padding:24px 16px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px"><tr><td bgcolor="#ffffff" style="background:#ffffff;padding:28px 26px;border-radius:10px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F5EFE4" style="background:#F5EFE4"><tr><td align="center" style="padding:24px 16px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px"><tr><td bgcolor="#F5EFE4" style="background:#F5EFE4;padding:28px 26px">' +
     '<div style="margin-bottom:14px"><img src="' + SITE + '/logo.png" width="44" height="44" alt="" style="vertical-align:middle;border-radius:8px"> <span style="font-family:Georgia,serif;font-size:21px;vertical-align:middle;margin-left:8px">Cresswell Court</span></div><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3F5C66;margin-bottom:10px">3 Cresswell Court, Tenby</div>' +
     '<h1 style="font-family:Georgia,serif;font-size:26px;line-height:1.2;margin:0 0 16px">' + esc(title) + "</h1>" + inner +
     '<p style="margin:22px 0 0;font-size:15px;line-height:1.5">Lloyd &amp; Paula<br><a href="' + SITE + '" style="color:#B8432C">cresswellcourt.co.uk</a></p></td></tr><tr><td style="padding:14px 6px 0">' +
