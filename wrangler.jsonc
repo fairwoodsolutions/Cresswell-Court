@@ -4,6 +4,9 @@
   "name": "morning-sun-e4f8",
   "compatibility_date": "2026-11-02",
   "assets": { "directory": "./site" },
-  // Also serve the site on www (custom domain; DNS record is created automatically). The main domain is unchanged.
-  "routes": [{ "pattern": "www.cresswellcourt.co.uk", "custom_domain": true }]
+  // Also serve the site on www (custom domain; DNS record is created automatically). Both the main domain and www must be listed: wrangler manages the custom domains from this list.
+  "routes": [
+    { "pattern": "cresswellcourt.co.uk", "custom_domain": true },
+    { "pattern": "www.cresswellcourt.co.uk", "custom_domain": true }
+  ]
 }
